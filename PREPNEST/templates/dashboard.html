@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>PrepNest</h2>
+</div>
+
+<div class="dashboard">
+
+    <h1>Welcome 👋</h1>
+    <p>Select a subject</p>
+
+    <div class="card-container">
+        <a href="/questions/DBMS" class="subject-card">📚 DBMS</a>
+        <a href="/questions/OS" class="subject-card">💻 OS</a>
+        <a href="/questions/Java" class="subject-card">☕ Java</a>
+        <a href="/questions/Python" class="subject-card">🐍 Python</a>
+        <a href="/questions/WebTech" class="subject-card">🌐 Web Tech</a>
+    </div>
+    <h2> Search questions </h2>
+    <form action="/search" method="POST">
+        <input type="text" name="question" 
+    placeholder="Enter your question..." 
+    required>
+        <button type="Submit">search</button>
+    </form>
+   <div class="analysis-box">
+    <h2>📊 Frequently Asked Topics</h2>
+    <img src="{{ url_for('static', filename='topic_graph.png') }}" width="500">
+
+    
+</div>
+<a href="/top-questions" style="display:inline-block; padding:10px 15px; background:#00bcd4; color:white; text-decoration:none; border-radius:5px;">
+    🔥 View Most Asked Questions
+</a>
+</div>
+
+</body>
+</html>

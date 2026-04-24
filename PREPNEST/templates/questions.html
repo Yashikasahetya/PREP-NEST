@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Questions</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+    <h1>{{ subject }} Questions</h1>
+
+    <ul>
+       {% if result %}
+    <h2>{{ result.question }}</h2>
+    <p><b>Answer:</b> {{ result.answer }}</p>
+
+{% elif questions %}
+    <h2>{{ subject }} Questions</h2>
+    <ul>
+        {% for q in questions %}
+            <li>{{ q.question }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+    </ul>
+
+    <a href="/dashboard">⬅ Back</a>
+</div>
+
+</body>
+</html>

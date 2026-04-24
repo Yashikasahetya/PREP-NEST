@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Top Questions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- SAME NAVBAR -->
+    <div class="navbar">
+        <h2>PrepNest</h2>
+    </div>
+
+    <!-- SAME DASHBOARD STYLE -->
+    <div class="dashboard">
+
+        <h1>🔥 Most Asked Questions</h1>
+
+        <div class="analysis-box">
+
+            {% for q in questions %}
+                <div class="question-card">
+                    <p>{{ q.question }}</p>
+                    <span>Count: {{ q.count }}</span>
+                </div>
+            {% endfor %}
+
+        </div>
+
+        <!-- Back button -->
+        <a href="/dashboard" class="back-btn">⬅ Back to Dashboard</a>
+
+    </div>
+
+</body>
+</html>
